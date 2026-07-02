@@ -231,6 +231,14 @@ class OptionPosition(BaseModel):
     expiration_date: Optional[str] = None
 
 
+class TickerSentiment(BaseModel):
+    """Per-ticker sentiment within a news article (raw AlphaVantage fields)."""
+
+    ticker: str
+    ticker_sentiment_score: Optional[float] = None
+    relevance_score: Optional[float] = None
+
+
 class NewsArticle(BaseModel):
     """News article data."""
 
@@ -243,6 +251,7 @@ class NewsArticle(BaseModel):
     sentiment_label: Optional[str] = None
     topics: Optional[List[str]] = None
     tickers: Optional[List[str]] = None
+    ticker_sentiment: Optional[List[TickerSentiment]] = None
 
 
 class TechnicalIndicatorResult(BaseModel):
