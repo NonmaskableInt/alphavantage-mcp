@@ -28,6 +28,7 @@ from shared.types import (
     BarsResponse,
     TechnicalIndicator,
     TimeFrame,
+    TickerSentiment,
 )
 
 
@@ -608,6 +609,15 @@ class AlphaVantageMCPServer:
                                 ticker.get("ticker")
                                 for ticker in article.get("ticker_sentiment", [])
                             ) if t is not None
+                        ],
+                        ticker_sentiment=[
+                            TickerSentiment(
+                                ticker=ts.get("ticker", ""),
+                                ticker_sentiment_score=_parse_float(ts.get("ticker_sentiment_score")),
+                                relevance_score=_parse_float(ts.get("relevance_score")),
+                            )
+                            for ts in article.get("ticker_sentiment", [])
+                            if isinstance(ts, dict) and ts.get("ticker")
                         ],
                     )
                     articles.append(news_article)

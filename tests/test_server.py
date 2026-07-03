@@ -763,6 +763,30 @@ class TestGetMarketNews:
             call_args = mock_client.get.call_args
             assert call_args.kwargs["params"]["limit"] == 1
 
+    @pytest.mark.asyncio
+    async def test_get_market_news_preserves_ticker_sentiment(self, server, mock_news_response):
+        """Per-ticker sentiment (score + relevance) must survive the reshaping."""
+        tools = server.app._tool_manager._tools
+        get_market_news = tools["get_market_news"].fn
+        with patch.object(server, "_get_http_client") as mock_get_client:
+            mock_client = AsyncMock()
+            mock_response = MagicMock()
+            mock_response.json.return_value = mock_news_response
+            mock_response.raise_for_status = MagicMock()
+            mock_client.get.return_value = mock_response
+            mock_get_client.return_value = mock_client
+            result = await get_market_news(tickers=["AAPL"], limit=10)
+
+        art0 = result.data[0]
+        assert art0.tickers == ["AAPL"]                 # existing field retained
+        assert art0.ticker_sentiment is not None
+        ts0 = art0.ticker_sentiment[0]
+        assert ts0.ticker == "AAPL"
+        assert ts0.ticker_sentiment_score == 0.55
+        assert ts0.relevance_score == 0.9
+        # second article carries two ticker sentiments
+        assert {t.ticker for t in result.data[1].ticker_sentiment} == {"AAPL", "MSFT"}
+
 
 class TestGetEarningsCalendar:
     """Tests for the new get_earnings_calendar_alphavantage tool."""

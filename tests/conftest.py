@@ -166,7 +166,10 @@ def mock_news_response():
                 "overall_sentiment_score": 0.75,
                 "overall_sentiment_label": "Bullish",
                 "topics": [{"topic": "Earnings"}, {"topic": "Technology"}],
-                "ticker_sentiment": [{"ticker": "AAPL"}],
+                "ticker_sentiment": [
+                    {"ticker": "AAPL", "relevance_score": "0.9",
+                     "ticker_sentiment_score": "0.55", "ticker_sentiment_label": "Bullish"},
+                ],
             },
             {
                 "title": "Tech Sector Rally Continues",
@@ -177,7 +180,12 @@ def mock_news_response():
                 "overall_sentiment_score": 0.60,
                 "overall_sentiment_label": "Somewhat-Bullish",
                 "topics": [{"topic": "Technology"}],
-                "ticker_sentiment": [{"ticker": "AAPL"}, {"ticker": "MSFT"}],
+                "ticker_sentiment": [
+                    {"ticker": "AAPL", "relevance_score": "0.5",
+                     "ticker_sentiment_score": "0.30", "ticker_sentiment_label": "Somewhat-Bullish"},
+                    {"ticker": "MSFT", "relevance_score": "0.8",
+                     "ticker_sentiment_score": "0.42", "ticker_sentiment_label": "Bullish"},
+                ],
             },
         ]
     }
